@@ -13,8 +13,6 @@ export type Chapter = {
   html: string;
 };
 
-const XML_NS = "http://www.w3.org/2001/XMLSchema-instance";
-
 export async function loadEpub(file: File | ArrayBuffer): Promise<LoadedEpub> {
   const buf = file instanceof File ? await file.arrayBuffer() : file;
   const zip = await JSZip.loadAsync(buf);
@@ -129,7 +127,7 @@ const ALLOWED_TAGS = new Set([
 const ALLOWED_ATTRS = new Set(["href", "src", "alt", "title", "class", "id", "lang", "xml:lang"]);
 
 function sanitizeChapter(rawHtml: string, chapterPath: string, imageUrls: Map<string, string>): string {
-  let html = rawHtml.replace(/<\?xml[^?]*\?>/g, "").replace(/<!DOCTYPE[^>]*>/gi, "");
+  const html = rawHtml.replace(/<\?xml[^?]*\?>/g, "").replace(/<!DOCTYPE[^>]*>/gi, "");
 
   const doc = new DOMParser().parseFromString(html, "text/html");
 

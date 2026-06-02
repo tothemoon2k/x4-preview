@@ -43,3 +43,7 @@ next-env.d.ts
 # project-local
 /reference/
 /test-books/
+
+# raw 3D model source — the app only ships the derived public/models/x4.3mf
+/x4_3d_models/
+/public/x4-device.jpg
